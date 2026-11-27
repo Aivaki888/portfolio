@@ -277,6 +277,12 @@ ul, ol { margin: 0; padding: 0; }
 .blocks { margin: 16px 0 22px; }
 #work .blocks li { color: #a1a1a6; }
 .mock-wrap { display: grid; justify-items: center; gap: 10px; }
+.shot {
+  width: min(100%, 520px);
+  border-radius: 18px;
+  display: block;
+  box-shadow: var(--shadow);
+}
 .mock {
   width: min(100%, 460px);
   border-radius: 18px;
