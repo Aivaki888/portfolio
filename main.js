@@ -5,7 +5,7 @@
  * Когда логин указан, в контактах появляется Telegram.
  */
 const SITE = {
-  name: "Иван",
+  name: "Иван Харитонов",
   telegram: "PUT_YOUR_USERNAME",
   email: "ivanharitonov158@gmail.com",
   phoneDisplay: "",
@@ -127,7 +127,7 @@ function cleanPhone(href, display) {
 }
 
 function applyMeta() {
-  const text = `Портфолио ${SITE.name}: лендинги, сайты компаний и небольшие магазины. Пакеты ${formatRub(PACKAGES.landing.price)}, ${formatRub(PACKAGES.site.price)} и ${formatRub(PACKAGES.shop.price)}. Сумма и срок фиксируются до оплаты.`;
+  const text = `Портфолио Ивана Харитонова: лендинги, сайты компаний и небольшие магазины. Пакеты ${formatRub(PACKAGES.landing.price)}, ${formatRub(PACKAGES.site.price)} и ${formatRub(PACKAGES.shop.price)}. Сумма и срок фиксируются до оплаты.`;
   document.title = `${SITE.name} — портфолио разработчика сайтов и цены`;
   const description = document.querySelector('meta[name="description"]');
   if (description) description.setAttribute("content", text);
