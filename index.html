@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержанию</a>
@@ -751,16 +751,33 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-grid">
-      <p>© <span id="year">2026</span> <span data-bind="name">Иван Харитонов</span>. Сайты под ключ.</p>
-      <nav aria-label="Нижнее меню">
-        <a href="#work">Форматы</a>
-        <a href="#prices">Цены</a>
-        <a href="#calc">Расчёт</a>
-        <a href="#process">Процесс</a>
-        <a href="#faq">Вопросы</a>
-        <a href="#contact">Заявка</a>
-      </nav>
+    <div class="container">
+      <div class="footer-panel">
+        <div class="footer-lead">
+          <p class="kicker">Сайты под ключ</p>
+          <p class="footer-name" data-bind="name">Иван Харитонов</p>
+          <p>Лендинг, сайт компании или небольшой магазин. Сумма и срок фиксируются до оплаты.</p>
+          <a class="btn btn-primary" href="#contact">Описать задачу</a>
+        </div>
+        <div class="footer-cols">
+          <nav aria-label="Нижнее меню">
+            <p>Страница</p>
+            <a href="#work">Форматы</a>
+            <a href="#prices">Цены</a>
+            <a href="#calc">Расчёт</a>
+            <a href="#process">Процесс</a>
+            <a href="#faq">Вопросы</a>
+          </nav>
+          <div>
+            <p>Пакеты</p>
+            <a href="#landing-card">Лендинг <b data-fill="landing.price">39&nbsp;000&nbsp;₽</b></a>
+            <a href="#site-card">Компания <b data-fill="site.price">79&nbsp;000&nbsp;₽</b></a>
+            <a href="#shop-card">Магазин <b data-fill="shop.price">149&nbsp;000&nbsp;₽</b></a>
+            <a href="#contact">Заявка</a>
+          </div>
+        </div>
+      </div>
+      <p class="footer-copy">© <span id="year">2026</span> <span data-bind="name">Иван Харитонов</span></p>
     </div>
   </footer>
 
