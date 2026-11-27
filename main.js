@@ -1,12 +1,13 @@
 /**
  * Портфолио: правьте цены и контакты здесь.
  * telegram — логин без @ и без https://t.me/
- * Когда логин указан, кнопка заявки открывает ваш Telegram.
+ * Заявка с формы уходит на email.
+ * Когда логин указан, в контактах появляется Telegram.
  */
 const SITE = {
   name: "Иван",
   telegram: "PUT_YOUR_USERNAME",
-  email: "you@email.com",
+  email: "ivanharitonov158@gmail.com",
   phoneDisplay: "",
   phoneHref: "",
   hours: "по будням, 10:00–19:00 мск",
@@ -197,15 +198,17 @@ function renderContacts() {
 
   const submitMain = document.getElementById("submit-main");
   const hint = document.getElementById("send-hint");
-  if (telegram) {
+  const mailButton = document.getElementById("submit-mail");
+  if (mailButton) mailButton.hidden = true;
+  if (email && submitMain) {
+    submitMain.textContent = "Отправить заявку";
+    if (hint) hint.textContent = "Заявка придёт на почту. Отвечу по будням, 10:00–19:00 мск.";
+  } else if (telegram) {
     if (submitMain) submitMain.textContent = "Открыть заявку в Telegram";
     if (hint) hint.textContent = `Заявка откроется в Telegram @${telegram}. Копия текста останется в буфере обмена.`;
   } else if (submitMain) {
     submitMain.textContent = "Скопировать текст заявки";
   }
-
-  const mailButton = document.getElementById("submit-mail");
-  if (mailButton) mailButton.hidden = !email;
 }
 
 function currentKind() {
@@ -411,6 +414,40 @@ function buildMessage() {
   return lines.join("\n");
 }
 
+async function sendApplication(payload) {
+  const email = cleanEmail(SITE.email);
+  if (!email) return { ok: false };
+  const params = new URLSearchParams();
+  params.set("_subject", `Заявка на сайт — ${payload.name}`);
+  params.set("_template", "table");
+  params.set("_captcha", "false");
+  params.set("Имя", payload.name);
+  params.set("Связь", payload.contact);
+  params.set("Формат", payload.need);
+  if (payload.comment) params.set("Задача", payload.comment);
+  if (payload.estimate) params.set("Смета", payload.estimate);
+  params.set("Сообщение", payload.message);
+  const reply = cleanEmail(payload.contact);
+  if (reply) params.set("_replyto", reply);
+
+  const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+    },
+    body: params.toString(),
+  });
+  let data = {};
+  try {
+    data = await response.json();
+  } catch {
+    data = {};
+  }
+  const ok = response.ok && (data.success === true || data.success === "true");
+  return { ok, message: typeof data.message === "string" ? data.message : "" };
+}
+
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -446,14 +483,7 @@ function initForm() {
     if (input && input.value.trim()) setError(input, "");
   });
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (!validateForm()) return;
-
-    const via = event.submitter && event.submitter.id === "submit-mail" ? "mail" : "telegram";
-    lastMessage = buildMessage();
-    const telegram = cleanTelegram(SITE.telegram);
-    const email = cleanEmail(SITE.email);
+  const showSuccess = (text) => {
     const successText = document.getElementById("success-text");
     const preview = document.getElementById("success-pre");
     const telegramLink = document.getElementById("success-tg");
@@ -461,29 +491,75 @@ function initForm() {
     if (preview) preview.textContent = lastMessage;
     if (telegramLink) telegramLink.hidden = true;
     if (mailLink) mailLink.hidden = true;
+    if (successText) successText.textContent = text;
+    form.hidden = true;
+    success.hidden = false;
+    const title = document.getElementById("success-title");
+    if (title) title.focus();
+  };
 
-    if (via === "mail" && email && mailLink) {
-      const href = `mailto:${email}?subject=${encodeURIComponent("Заявка на сайт")}&body=${encodeURIComponent(lastMessage)}`;
-      mailLink.href = href;
-      mailLink.hidden = false;
-      window.open(href, "_blank", "noopener,noreferrer");
-      const copied = await copyText(lastMessage);
-      if (successText) {
-        successText.textContent = copied
-          ? "Открываю почту с текстом заявки. Копия также в буфере обмена."
-          : "Открываю почту с текстом заявки.";
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!validateForm()) return;
+
+    const honey = form.querySelector('[name="_honey"]');
+    if (honey && honey.value.trim()) return;
+
+    lastMessage = buildMessage();
+    const email = cleanEmail(SITE.email);
+    const name = document.getElementById("fname").value.trim();
+    const contact = document.getElementById("fcontact").value.trim();
+    const need = document.getElementById("need");
+    const needLabel = need.options[need.selectedIndex].text;
+    let comment = document.getElementById("fcomment").value.trim();
+    if (comment.length > 400) comment = `${comment.slice(0, 400)}…`;
+    const estimate = lastEstimate
+      ? `пакет «${lastEstimate.name}», ${formatRub(lastEstimate.price)}, ${lastEstimate.daysLabel}`
+      : "";
+
+    if (email) {
+      const submitMain = document.getElementById("submit-main");
+      const hint = document.getElementById("send-hint");
+      if (submitMain) {
+        submitMain.disabled = true;
+        submitMain.textContent = "Отправляю…";
       }
-    } else if (via === "telegram" && telegram && telegramLink) {
+      let result = { ok: false, message: "" };
+      try {
+        result = await sendApplication({ name, contact, need: needLabel, comment, estimate, message: lastMessage });
+      } catch {
+        result = { ok: false, message: "" };
+      }
+      if (submitMain) {
+        submitMain.disabled = false;
+        submitMain.textContent = "Отправить заявку";
+      }
+      if (!result.ok) {
+        if (hint) hint.textContent = "Не получилось отправить. Проверьте интернет и нажмите ещё раз.";
+        return;
+      }
+      showSuccess("Заявка отправлена. Отвечу в ближайшее рабочее окно.");
+      return;
+    }
+
+    const telegram = cleanTelegram(SITE.telegram);
+    const successText = document.getElementById("success-text");
+    const preview = document.getElementById("success-pre");
+    const telegramLink = document.getElementById("success-tg");
+    if (preview) preview.textContent = lastMessage;
+    if (telegramLink) telegramLink.hidden = true;
+
+    if (telegram && telegramLink) {
       const href = `https://t.me/${telegram}?text=${encodeURIComponent(lastMessage)}`;
       telegramLink.href = href;
       telegramLink.hidden = false;
-      window.open(href, "_blank", "noopener,noreferrer");
       const copied = await copyText(lastMessage);
       if (successText) {
         successText.textContent = copied
           ? "Открываю Telegram с текстом заявки. Если окно не появилось, нажмите кнопку ниже. Копия также в буфере."
           : "Открываю Telegram с текстом заявки. Если окно не появилось, нажмите кнопку ниже.";
       }
+      window.open(href, "_blank", "noopener,noreferrer");
     } else {
       const copied = await copyText(lastMessage);
       if (successText) {

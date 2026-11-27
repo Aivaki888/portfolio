@@ -921,6 +921,14 @@ legend { margin-bottom: 8px; font-size: 14px; font-weight: 800; }
   padding: 0;
 }
 
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .form-card h3 {
   margin-bottom: 14px;
   font-family: var(--serif);
