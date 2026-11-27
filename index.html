@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
-  <meta name="theme-color" content="#f3eee6">
+  <meta name="theme-color" content="#f5f5f7">
   <title>Иван — портфолио разработчика сайтов и цены</title>
   <meta name="description" content="Портфолио Ивана: лендинги, сайты компаний и небольшие магазины. Пакеты 39 000 ₽, 79 000 ₽ и 149 000 ₽. Сумма и срок фиксируются до оплаты.">
   <meta property="og:title" content="Иван — портфолио разработчика сайтов и цены">
@@ -14,8 +14,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержанию</a>
@@ -40,32 +40,26 @@
 
   <main id="main">
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Портфолио и цены</p>
-          <h1>Сайт под ключ. <em>Цена и срок — до старта.</em></h1>
-          <p class="lead">Собираю лендинги, сайты компаний и небольшие магазины для услуг и товаров. Страница объясняет предложение и приводит к заявке. Смысл утверждаем до макета. После запуска цены и тексты меняете вы.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Описать задачу</a>
-            <a class="btn btn-ghost" href="#prices">Смотреть пакеты</a>
-          </div>
-          <ul class="facts">
-            <li>Смета в течение рабочего дня</li>
-            <li>Созвон 20 минут до любой оплаты</li>
-            <li>Сумма фиксируется письменно</li>
-            <li>Домен, хостинг и сайт остаются вашими</li>
-          </ul>
+      <div class="container hero-copy">
+        <p class="eyebrow">Сайты под ключ</p>
+        <h1>Цена и срок<br>известны до старта.</h1>
+        <p class="lead">Собираю лендинги, сайты компаний и небольшие магазины. Страница объясняет предложение и приводит к заявке. Сумма фиксируется до оплаты, домен и сайт остаются вашими.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Описать задачу</a>
+          <a class="btn btn-text" href="#prices">Смотреть пакеты</a>
         </div>
-        <aside class="hero-card">
-          <p class="card-kicker">Фиксированные пакеты</p>
-          <h2 class="card-title">Сумма понятна до созвона</h2>
-          <p class="dek">Если задача внутри состава, смета равна этой цене.</p>
-          <a class="quote-row" href="#landing-card"><span>Лендинг «Заявка»</span><strong data-fill="landing.price">39&nbsp;000&nbsp;₽</strong></a>
-          <a class="quote-row" href="#site-card"><span>Сайт «Компания»</span><strong data-fill="site.price">79&nbsp;000&nbsp;₽</strong></a>
-          <a class="quote-row" href="#shop-card"><span>Магазин</span><strong data-fill="shop.price">149&nbsp;000&nbsp;₽</strong></a>
-          <p class="fine">Дату старта подтверждаю вместе со сметой: параллельно веду ограниченное число задач. Точный состав можно <a href="#calc">прикинуть в калькуляторе</a>.</p>
-        </aside>
       </div>
+      <div class="container hero-shelf" aria-label="Фиксированные пакеты">
+        <a class="shelf" href="#landing-card"><span>Лендинг</span><strong data-fill="landing.price">39&nbsp;000&nbsp;₽</strong><em>Одна услуга</em></a>
+        <a class="shelf is-main" href="#site-card"><span>Компания</span><strong data-fill="site.price">79&nbsp;000&nbsp;₽</strong><em>Чаще берут</em></a>
+        <a class="shelf" href="#shop-card"><span>Магазин</span><strong data-fill="shop.price">149&nbsp;000&nbsp;₽</strong><em>Каталог и заказы</em></a>
+      </div>
+      <ul class="facts container">
+        <li>Смета в течение рабочего дня</li>
+        <li>Созвон 20 минут до любой оплаты</li>
+        <li>Сумма фиксируется письменно</li>
+        <li>Домен, хостинг и сайт остаются вашими</li>
+      </ul>
     </section>
 
     <div class="industries">
@@ -809,6 +803,6 @@
     <a class="btn btn-primary" href="#contact">Обсудить</a>
   </div>
 
-  <script src="main.js?v=4" defer></script>
+  <script src="main.js?v=6" defer></script>
 </body>
 </html>

@@ -653,7 +653,7 @@ function initSpy() {
 }
 
 function initMobileBar() {
-  const watch = [document.getElementById("contact"), document.querySelector(".footer")].filter(Boolean);
+  const watch = [document.querySelector(".hero"), document.getElementById("contact"), document.querySelector(".footer")].filter(Boolean);
   if (!watch.length || !("IntersectionObserver" in window)) return;
   const visible = new Set();
   const observer = new IntersectionObserver((entries) => {
@@ -686,12 +686,28 @@ function injectLd() {
   document.head.append(script);
 }
 
+function initReveal() {
+  const nodes = document.querySelectorAll(".section, .hero-shelf, .quote-band");
+  if (!nodes.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("js");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  nodes.forEach((node) => observer.observe(node));
+}
+
 function init() {
   applyMeta();
   applyFills();
   renderContacts();
   initNav();
   initScroll();
+  initReveal();
   initSpy();
   initSelectButtons();
   renderEstimate();
